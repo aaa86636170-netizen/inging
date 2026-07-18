@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>설문조사</title>
+</head>
+<body>
+
+<h2>설문조사</h2>
+
+<input id="code1" type="text" placeholder="사용자이름"><br><br>
+<input id="code2" type="text" placeholder="비밀번호"><br><br>
+
+<button onclick="nextPage()">로그인</button>
+
+<div id="survey" style="display:none;">
+    <br>
+    <textarea id="answer" placeholder="의견을 입력하세요"></textarea><br><br>
+    <button onclick="submitSurvey()">설문 제출</button>
+</div>
+
+<p id="msg"></p>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCadiiVuNfcqgXZSgWKOX3C_DY__LUId9s",
+  authDomain: "sunggong-72bf2.firebaseapp.com",
+  projectId: "sunggong-72bf2",
+  storageBucket: "sunggong-72bf2.firebasestorage.app",
+  messagingSenderId: "93609104830",
+  appId: "1:93609104830:web:058c2d719827db179d15ef"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+window.nextPage = function () {
+    document.getElementById("survey").style.display = "block";
+    document.getElementById("msg").textContent = "설문조사를 진행해주세요.";
+}
+
+window.submitSurvey = async function () {
+
+    const code1 = document.getElementById("code1").value;
+    const code2 = document.getElementById("code2").value;
+    const answer = document.getElementById("answer").value;
+
+    await addDoc(collection(db, "survey"), {
+        code1,
+        code2,
+        answer,
+        time: new Date().toISOString()
+    });
+
+    document.getElementById("msg").textContent = "설문조사가 완료되었습니다.";
+}
+</script>
+
+</body>
+</html>
